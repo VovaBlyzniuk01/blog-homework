@@ -1,0 +1,20 @@
+<main class="blog-homepage">
+  <section class="page-shell">
+    <div class="page-card">
+      <div class="page-header">
+        <p class="eyebrow">Публікація</p>
+        <h1><%= @post.title %></h1>
+      </div>
+
+      <div class="content-block">
+        <%= simple_format(@post.content) %>
+      </div>
+
+      <div class="post-actions">
+        <%= link_to 'Back to index', root_path, class: 'btn btn-secondary' %>
+        <%= link_to 'Edit', edit_post_path(@post), class: 'btn btn-primary' %>
+        <%= button_to 'Delete', post_path(@post), method: :delete, data: { confirm: 'Ви впевнені, що бажаєте видалити пост?' }, class: 'btn btn-secondary' %>
+      </div>
+    </div>
+  </section>
+</main>

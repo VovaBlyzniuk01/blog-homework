@@ -1,0 +1,41 @@
+<main class="blog-homepage">
+  <section class="page-shell">
+    <div class="page-card">
+      <div class="page-header">
+        <p class="eyebrow">Пости</p>
+        <div class="index-header-row">
+          <div>
+            <h1>Усі публікації</h1>
+            <p class="hero-text">Переглядайте та керуйте постами. Натисніть «Open», щоб відкрити деталі, або «Edit», щоб змінити запис.</p>
+          </div>
+          <div>
+            <%= link_to 'New Post', new_post_path, class: 'btn btn-primary' %>
+          </div>
+        </div>
+      </div>
+
+      <% if @posts.any? %>
+        <div class="post-cards">
+          <% @posts.each do |post| %>
+            <article class="post-card">
+              <div>
+                <h3><%= post.title %></h3>
+                <p class="post-preview"><%= truncate(post.content, length: 140, separator: ' ') %></p>
+              </div>
+
+              <div class="post-actions">
+                <%= link_to 'Open', post_path(post), class: 'btn btn-secondary' %>
+                <%= link_to 'Edit', edit_post_path(post), class: 'btn btn-primary' %>
+                <%= button_to 'Delete', post_path(post), method: :delete, data: { confirm: 'Ви впевнені, що хочете видалити цей пост?' }, class: 'btn btn-secondary' %>
+              </div>
+            </article>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="content-block">
+          <p>Наразі у блозі немає жодного посту. Створіть першу публікацію, щоб почати.</p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</main>
